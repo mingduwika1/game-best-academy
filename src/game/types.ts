@@ -47,6 +47,7 @@ export interface SpriteManifest {
     block: SpriteSheetMeta;
     jurus: SpriteSheetMeta;
     attack: SpriteSheetMeta;
+    ko: SpriteSheetMeta;
   };
   monster: {
     walk: SpriteSheetMeta;
@@ -55,6 +56,7 @@ export interface SpriteManifest {
     lowAttack: SpriteSheetMeta;
     block: SpriteSheetMeta;
     jurus: SpriteSheetMeta;
+    ko: SpriteSheetMeta;
   };
   vfx: {
     blueBlast: SpriteSheetMeta;

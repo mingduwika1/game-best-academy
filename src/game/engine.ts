@@ -370,6 +370,8 @@ export class FighterGameEngine {
 
     if (this.phase === 'ROUND_END') {
       this.phaseTimer -= dt;
+      this.best.animTime += dt;
+      this.monster.animTime += dt;
       this.updateFighterPhysics(this.best, dt);
       this.updateFighterPhysics(this.monster, dt);
       this.updateParticles(dt);
@@ -1184,11 +1186,15 @@ export class FighterGameEngine {
       this.bestWins++;
       this.stats.roundsWon++;
       this.monster.action = 'ko';
+      this.monster.animTime = 0;
+      this.monster.vx = 0;
       this.bannerText = this.best.hp >= 0 && this.monster.hp <= 0 ? 'K.O.!' : 'WAKTU HABIS!';
       this.bannerSub = 'BEST MENANG RONDE';
     } else if (this.monster.hp > this.best.hp) {
       this.monsterWins++;
       this.best.action = 'ko';
+      this.best.animTime = 0;
+      this.best.vx = 0;
       this.bannerText = this.best.hp <= 0 ? 'K.O.!' : 'WAKTU HABIS!';
       this.bannerSub = 'MONSTER MENANG RONDE';
     } else {
@@ -1550,12 +1556,19 @@ export class FighterGameEngine {
         frame = 1;
         tilt = -0.22;
         break;
-      case 'ko':
-        sheet = s.jump;
-        frame = 6;
-        tilt = -1.28;
-        offsetY = 34;
+      case 'ko': {
+        sheet = s.ko;
+        // Play fall sequence (0..10) smoothly, then loop dizzy stars frames (11..12)
+        const fallIdx = Math.floor(f.animTime * 9.5);
+        if (fallIdx < 11) {
+          frame = fallIdx;
+        } else {
+          frame = 11 + (Math.floor((f.animTime - 11 / 9.5) * 4.5) % 2);
+        }
+        tilt = 0;
+        offsetY = 0;
         break;
+      }
     }
 
     drawAnchoredFrame(ctx, sheet, frame, f.x, f.y, f.facing, 1, {
@@ -1636,12 +1649,14 @@ export class FighterGameEngine {
         frame = 0;
         tilt = -0.18;
         break;
-      case 'ko':
-        sheet = s.lowAttack;
-        frame = 5;
-        tilt = -0.78;
-        offsetY = 38;
+      case 'ko': {
+        sheet = s.ko;
+        // Play dramatic knockback & ground crash (0..4), then rest on dizzy knocked-out pose (5)
+        frame = Math.min(s.ko.meta.frames.length - 1, Math.floor(f.animTime * 6.2));
+        tilt = 0;
+        offsetY = 0;
         break;
+      }
     }
 
     // Monster's original art faces LEFT (nativeFacing = -1)

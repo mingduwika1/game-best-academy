@@ -13,6 +13,7 @@ export interface SpriteBank {
     block: LoadedSheet;
     jurus: LoadedSheet;
     attack: LoadedSheet;
+    ko: LoadedSheet;
   };
   monster: {
     walk: LoadedSheet;
@@ -21,6 +22,7 @@ export interface SpriteBank {
     lowAttack: LoadedSheet;
     block: LoadedSheet;
     jurus: LoadedSheet;
+    ko: LoadedSheet;
   };
   vfx: {
     blueBlast: LoadedSheet;
@@ -50,12 +52,14 @@ export async function loadSpriteBank(onProgress?: (pct: number) => void): Promis
     ['best.block', manifest.best.block],
     ['best.jurus', manifest.best.jurus],
     ['best.attack', manifest.best.attack],
+    ['best.ko', manifest.best.ko],
     ['monster.walk', manifest.monster.walk],
     ['monster.jump', manifest.monster.jump],
     ['monster.attack', manifest.monster.attack],
     ['monster.lowAttack', manifest.monster.lowAttack],
     ['monster.block', manifest.monster.block],
     ['monster.jurus', manifest.monster.jurus],
+    ['monster.ko', manifest.monster.ko],
     ['vfx.blueBlast', manifest.vfx.blueBlast],
     ['vfx.megaBeam', manifest.vfx.megaBeam],
   ];
@@ -80,6 +84,7 @@ export async function loadSpriteBank(onProgress?: (pct: number) => void): Promis
       block: loaded.get('best.block')!,
       jurus: loaded.get('best.jurus')!,
       attack: loaded.get('best.attack')!,
+      ko: loaded.get('best.ko')!,
     },
     monster: {
       walk: loaded.get('monster.walk')!,
@@ -88,6 +93,7 @@ export async function loadSpriteBank(onProgress?: (pct: number) => void): Promis
       lowAttack: loaded.get('monster.lowAttack')!,
       block: loaded.get('monster.block')!,
       jurus: loaded.get('monster.jurus')!,
+      ko: loaded.get('monster.ko')!,
     },
     vfx: {
       blueBlast: loaded.get('vfx.blueBlast')!,
