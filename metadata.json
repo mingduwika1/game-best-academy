@@ -1,0 +1,6 @@
+{
+  "name": "BEST Fighter Arena",
+  "description": "Game fighting arcade 2D Best vs Monster dengan kontrol sentuh mobile landscape, kombinasi serangan api dan bawah, serta jurus spesial setiap 40 detik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
